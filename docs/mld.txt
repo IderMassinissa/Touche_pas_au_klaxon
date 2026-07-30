@@ -1,0 +1,11 @@
+AGENCE (id_agence, nom_agence)
+
+UTILISATEUR (id_utilisateur, nom, prenom, telephone, email, mot_de_passe, est_admin)
+
+TRAJET (id_trajet, date_heure_depart, date_heure_arrivee, nb_places_total,
+        nb_places_disponibles, #id_utilisateur, #id_agence_depart, #id_agence_arrivee)
+
+Clés étrangères :
+  TRAJET.id_utilisateur      → UTILISATEUR.id_utilisateur
+  TRAJET.id_agence_depart    → AGENCE.id_agence
+  TRAJET.id_agence_arrivee   → AGENCE.id_agence
