@@ -1,0 +1,15 @@
+$f1f8fc: #f1f8fc;
+$c0074c7: #0074c7;
+$c00497c: #00497c;
+$c384050: #384050;
+$ccd2c2e: #cd2c2e;
+$c82b864: #82b864;
+
+$primary: $c0074c7;
+$secondary: $c384050;
+$success: $c82b864;
+$danger: $ccd2c2e;
+$light: $f1f8fc;
+$dark: $c00497c;
+
+@import "../node_modules/bootstrap/scss/bootstrap";
