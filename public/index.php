@@ -2,7 +2,11 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Controllers\AuthController;
 use App\Controllers\HomeController;
+use App\Controllers\TrajetController;
+use App\Core\Session;
+use App\Middleware\AuthMiddleware;
 use Buki\Router\Router;
 use Dotenv\Dotenv;
 use Symfony\Component\HttpFoundation\Request;
@@ -11,7 +15,6 @@ use Symfony\Component\HttpFoundation\Response;
 $dotenv = Dotenv::createImmutable(__DIR__ . '/..');
 $dotenv->load();
 
-use App\Core\Session;
 Session::start();
 
 $router = new Router();
@@ -21,8 +24,6 @@ $router->get('/', function (Request $request, Response $response) {
     $response->setContent($controller->index());
     return $response;
 });
-
-use App\Controllers\AuthController;
 
 $router->get('/login', function (Request $request, Response $response) {
     $controller = new AuthController();
@@ -38,6 +39,12 @@ $router->post('/login', function (Request $request, Response $response) {
 $router->get('/logout', function (Request $request, Response $response) {
     $controller = new AuthController();
     $controller->logout();
+});
+
+$router->get('/trajet/:id/details', function ($id) {
+    AuthMiddleware::handle();
+    $controller = new TrajetController();
+    $controller->details((int) $id);
 });
 
 $router->run();

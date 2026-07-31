@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Trajet;
+use App\Core\Session;
 
 class HomeController
 {
