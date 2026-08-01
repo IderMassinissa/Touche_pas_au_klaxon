@@ -1,3 +1,4 @@
+<?php use App\Core\Session; ?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -13,9 +14,7 @@
   <?php $flashMessage = \App\Core\Flash::get(); ?>
   <?php if ($flashMessage): ?>
     <div class="container mt-3">
-      <div class="alert alert-success">
-        <?= htmlspecialchars($flashMessage) ?>
-      </div>
+      <div class="alert alert-success"><?= htmlspecialchars($flashMessage) ?></div>
     </div>
   <?php endif; ?>
 
@@ -39,6 +38,7 @@
             <?php
             $dateDepart = new DateTime($trajet['date_heure_depart']);
             $dateArrivee = new DateTime($trajet['date_heure_arrivee']);
+            $estAuteur = ($isAuthenticated ?? false) && (int) $trajet['id_utilisateur'] === (int) Session::get('user_id');
             ?>
             <tr>
               <td><?= htmlspecialchars($trajet['agence_depart']) ?></td>
@@ -46,12 +46,21 @@
               <td><?= htmlspecialchars($trajet['agence_arrivee']) ?></td>
               <td><?= $dateArrivee->format('d/m/Y H:i') ?></td>
               <td><?= (int) $trajet['nb_places_disponibles'] ?></td>
-              <td>
+              <td class="text-nowrap">
                 <?php if ($isAuthenticated ?? false): ?>
                   <button type="button" class="btn btn-sm btn-outline-secondary"
                     onclick="showDetails(<?= (int) $trajet['id_trajet'] ?>)">
                     Détails
                   </button>
+                <?php endif; ?>
+                <?php if ($estAuteur): ?>
+                  <a href="/trajet/<?= (int) $trajet['id_trajet'] ?>/edit" class="btn btn-sm btn-outline-primary">
+                    Modifier
+                  </a>
+                  <form method="POST" action="/trajet/<?= (int) $trajet['id_trajet'] ?>/delete" class="d-inline"
+                    onsubmit="return confirm('Supprimer ce trajet ?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                  </form>
                 <?php endif; ?>
               </td>
             </tr>

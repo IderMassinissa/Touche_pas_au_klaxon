@@ -86,4 +86,51 @@ class Trajet
 
         return (int) $pdo->lastInsertId();
     }
+    /**
+     * Récupère un trajet brut (pour préremplir le formulaire d'édition).
+     */
+    public function find(int $idTrajet): array|false
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare('SELECT * FROM trajet WHERE id_trajet = :id');
+        $stmt->execute(['id' => $idTrajet]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Met à jour un trajet existant.
+     */
+    public function update(int $idTrajet, array $data): void
+    {
+        $pdo = Database::getConnection();
+
+        $sql = 'UPDATE trajet SET
+                date_heure_depart = :depart,
+                date_heure_arrivee = :arrivee,
+                nb_places_total = :total,
+                id_agence_depart = :agence_depart,
+                id_agence_arrivee = :agence_arrivee
+            WHERE id_trajet = :id';
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            'depart' => $data['date_heure_depart'],
+            'arrivee' => $data['date_heure_arrivee'],
+            'total' => $data['nb_places_total'],
+            'agence_depart' => $data['id_agence_depart'],
+            'agence_arrivee' => $data['id_agence_arrivee'],
+            'id' => $idTrajet,
+        ]);
+    }
+
+    /**
+     * Supprime un trajet.
+     */
+    public function delete(int $idTrajet): void
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare('DELETE FROM trajet WHERE id_trajet = :id');
+        $stmt->execute(['id' => $idTrajet]);
+    }
 }

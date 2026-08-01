@@ -60,4 +60,22 @@ $router->post('/trajet/create', function (Request $request, Response $response) 
     $controller->create();
 });
 
+$router->get('/trajet/:id/edit', function ($id) {
+    AuthMiddleware::handle();
+    $controller = new TrajetController();
+    echo $controller->showEditForm((int) $id);
+});
+
+$router->post('/trajet/:id/edit', function ($id) {
+    AuthMiddleware::handle();
+    $controller = new TrajetController();
+    $controller->update((int) $id);
+});
+
+$router->post('/trajet/:id/delete', function ($id) {
+    AuthMiddleware::handle();
+    $controller = new TrajetController();
+    $controller->delete((int) $id);
+});
+
 $router->run();
