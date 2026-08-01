@@ -47,4 +47,17 @@ $router->get('/trajet/:id/details', function ($id) {
     $controller->details((int) $id);
 });
 
+$router->get('/trajet/create', function (Request $request, Response $response) {
+    AuthMiddleware::handle();
+    $controller = new TrajetController();
+    $response->setContent($controller->showCreateForm());
+    return $response;
+});
+
+$router->post('/trajet/create', function (Request $request, Response $response) {
+    AuthMiddleware::handle();
+    $controller = new TrajetController();
+    $controller->create();
+});
+
 $router->run();
