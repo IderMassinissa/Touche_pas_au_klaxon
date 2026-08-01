@@ -59,4 +59,31 @@ class Trajet
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+    /**
+     * Crée un nouveau trajet.
+     *
+     * @return int L'id du trajet créé
+     */
+    public function create(array $data): int
+    {
+        $pdo = Database::getConnection();
+
+        $sql = 'INSERT INTO trajet
+            (date_heure_depart, date_heure_arrivee, nb_places_total, nb_places_disponibles,
+             id_utilisateur, id_agence_depart, id_agence_arrivee)
+            VALUES (:depart, :arrivee, :total, :dispo, :user, :agence_depart, :agence_arrivee)';
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            'depart' => $data['date_heure_depart'],
+            'arrivee' => $data['date_heure_arrivee'],
+            'total' => $data['nb_places_total'],
+            'dispo' => $data['nb_places_total'],
+            'user' => $data['id_utilisateur'],
+            'agence_depart' => $data['id_agence_depart'],
+            'agence_arrivee' => $data['id_agence_arrivee'],
+        ]);
+
+        return (int) $pdo->lastInsertId();
+    }
 }

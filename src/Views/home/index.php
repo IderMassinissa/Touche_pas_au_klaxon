@@ -10,6 +10,15 @@
 <body>
   <?php require __DIR__ . '/../layouts/header.php'; ?>
 
+  <?php $flashMessage = \App\Core\Flash::get(); ?>
+  <?php if ($flashMessage): ?>
+    <div class="container mt-3">
+      <div class="alert alert-success">
+        <?= htmlspecialchars($flashMessage) ?>
+      </div>
+    </div>
+  <?php endif; ?>
+
   <div class="container mt-4">
     <?php if (empty($trajets)): ?>
       <p>Aucun trajet disponible pour le moment.</p>
