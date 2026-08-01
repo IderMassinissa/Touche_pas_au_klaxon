@@ -133,4 +133,33 @@ class Trajet
         $stmt = $pdo->prepare('DELETE FROM trajet WHERE id_trajet = :id');
         $stmt->execute(['id' => $idTrajet]);
     }
+    /**
+     * Récupère tous les trajets (y compris passés/complets), pour l'admin.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getAllAvecDetails(): array
+    {
+        $pdo = Database::getConnection();
+
+        $sql = 'SELECT
+                t.id_trajet,
+                t.date_heure_depart,
+                t.date_heure_arrivee,
+                t.nb_places_total,
+                t.nb_places_disponibles,
+                ad.nom_agence AS agence_depart,
+                aa.nom_agence AS agence_arrivee,
+                u.nom AS auteur_nom,
+                u.prenom AS auteur_prenom
+            FROM trajet t
+            INNER JOIN agence ad ON t.id_agence_depart = ad.id_agence
+            INNER JOIN agence aa ON t.id_agence_arrivee = aa.id_agence
+            INNER JOIN utilisateur u ON t.id_utilisateur = u.id_utilisateur
+            ORDER BY t.date_heure_depart DESC';
+
+        $stmt = $pdo->query($sql);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
